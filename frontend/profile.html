@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profil · Pesan Ruangan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="profile">
+  <main id="page">
+    <div class="container">
+      <header class="page-header"><h1>Profil</h1></header>
+
+      <div class="profile-grid">
+        <section class="card card-pad">
+          <div class="profile-head">
+            <span class="avatar lg" id="profile-avatar">?</span>
+            <div>
+              <div class="name" id="profile-name">-</div>
+              <div id="profile-meta" style="color:var(--muted)">-</div>
+            </div>
+          </div>
+          <h2 class="section-title">Data Diri</h2>
+          <form id="profile-form" novalidate>
+            <div class="field">
+              <label for="name">Nama Lengkap</label>
+              <input class="input" id="name" name="name" required />
+              <div class="field-error"></div>
+            </div>
+            <div class="field">
+              <label for="nim">NIM</label>
+              <input class="input" id="nim" name="nim" inputmode="numeric" required />
+              <div class="field-error"></div>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input class="input" id="email" name="email" type="email" required />
+              <div class="field-error"></div>
+            </div>
+            <button class="btn btn-primary" type="submit" id="profile-btn">Simpan Perubahan</button>
+          </form>
+        </section>
+
+        <section class="card card-pad">
+          <h2 class="section-title">Ubah Kata Sandi</h2>
+          <form id="password-form" novalidate>
+            <div class="field">
+              <label for="current_password">Kata Sandi Lama</label>
+              <input class="input" id="current_password" name="current_password" type="password" autocomplete="current-password" required />
+              <div class="field-error"></div>
+            </div>
+            <div class="field">
+              <label for="new_password">Kata Sandi Baru</label>
+              <input class="input" id="new_password" name="password" type="password" autocomplete="new-password" required />
+              <div class="field-hint">Minimal 8 karakter.</div>
+              <div class="field-error"></div>
+            </div>
+            <div class="field">
+              <label for="password_confirm">Konfirmasi Kata Sandi Baru</label>
+              <input class="input" id="password_confirm" name="password_confirm" type="password" autocomplete="new-password" required />
+              <div class="field-error"></div>
+            </div>
+            <button class="btn btn-primary" type="submit" id="password-btn">Ubah Kata Sandi</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages/profile.js"></script>
+</body>
+</html>

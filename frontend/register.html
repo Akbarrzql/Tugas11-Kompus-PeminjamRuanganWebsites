@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daftar Akun · Pesan Ruangan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <div class="auth-card wide">
+      <span class="brand">Pesan Ruangan</span>
+      <h1>Daftar Akun</h1>
+      <p class="subtitle">Buat akun untuk mulai memesan ruangan.</p>
+
+      <div id="alert"></div>
+
+      <form id="register-form" novalidate>
+        <div class="field">
+          <label for="name">Nama Lengkap</label>
+          <input class="input" id="name" name="name" autocomplete="name" placeholder="Nama lengkap" required />
+          <div class="field-error"></div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="nim">NIM</label>
+            <input class="input" id="nim" name="nim" inputmode="numeric" placeholder="1030xxxxxxxx" required />
+            <div class="field-error"></div>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required />
+            <div class="field-error"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="password">Kata Sandi</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="new-password" placeholder="••••••••" required />
+          <div class="field-error"></div>
+        </div>
+        <div class="field">
+          <label for="password_confirm">Konfirmasi Kata Sandi</label>
+          <input class="input" id="password_confirm" name="password_confirm" type="password" autocomplete="new-password" placeholder="••••••••" required />
+          <div class="field-error"></div>
+        </div>
+        <button class="btn btn-primary btn-block btn-upper" type="submit" id="submit-btn">Daftar</button>
+      </form>
+
+      <p class="auth-footer">Sudah punya akun? <a href="login.html">Masuk</a></p>
+    </div>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/pages/register.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pesan Ruangan</title>
+  <script>
+    // Arahkan ke Beranda bila sudah login, selain itu ke halaman Masuk.
+    var t = localStorage.getItem("pr_token") || sessionStorage.getItem("pr_token");
+    location.replace(t ? "dashboard.html" : "login.html");
+  </script>
+</head>
+<body></body>
+</html>

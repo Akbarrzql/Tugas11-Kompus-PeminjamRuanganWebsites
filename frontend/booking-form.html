@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Form Pemesanan · Pesan Ruangan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="rooms">
+  <main id="page">
+    <div class="container">
+      <a class="back-link" href="rooms.html">&larr; Kembali ke Daftar Ruangan</a>
+      <header class="page-header"><h1>Form Pemesanan</h1></header>
+
+      <section class="card card-pad form-card">
+        <div id="alert"></div>
+        <form id="booking-form" novalidate>
+          <div class="field">
+            <label for="room_id">Pilih Ruangan</label>
+            <select class="select" id="room_id" name="room_id" required>
+              <option value="">Memuat ruangan...</option>
+            </select>
+            <div class="field-error"></div>
+          </div>
+          <div class="field">
+            <label for="date">Tanggal</label>
+            <input class="input" id="date" name="date" type="date" required />
+            <div class="field-error"></div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="start_time">Jam Mulai</label>
+              <input class="input" id="start_time" name="start_time" type="time" value="10:00" min="07:00" max="21:00" step="900" required />
+              <div class="field-error"></div>
+            </div>
+            <div class="field">
+              <label for="end_time">Jam Selesai</label>
+              <input class="input" id="end_time" name="end_time" type="time" value="12:00" min="07:00" max="21:00" step="900" required />
+              <div class="field-error"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="purpose">Keperluan</label>
+            <textarea class="textarea" id="purpose" name="purpose" maxlength="300" placeholder="Contoh: Rapat kelompok Tugas Besar" required></textarea>
+            <div class="field-error"></div>
+          </div>
+
+          <div class="availability" id="availability">
+            <div class="alert alert-info" style="margin:0">Pilih ruangan, tanggal, dan jam untuk mengecek ketersediaan.</div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="submit-btn">Simpan</button>
+            <a class="btn btn-ghost" href="rooms.html">Batal</a>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages/booking-form.js"></script>
+</body>
+</html>

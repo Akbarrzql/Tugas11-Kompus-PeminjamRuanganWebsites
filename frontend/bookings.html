@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pemesanan · Pesan Ruangan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="bookings">
+  <main id="page">
+    <div class="container">
+      <header class="page-header">
+        <div>
+          <h1 id="page-title">Pemesanan Saya</h1>
+          <div class="page-sub" id="page-sub" hidden>Setujui atau tolak pengajuan pemesanan ruangan.</div>
+        </div>
+        <a class="btn btn-primary" href="booking-form.html">+ Pesan Ruangan</a>
+      </header>
+
+      <div class="tabs" role="tablist" id="tabs">
+        <button class="tab active" data-status="">Semua</button>
+        <button class="tab" data-status="menunggu">Menunggu</button>
+        <button class="tab" data-status="disetujui">Disetujui</button>
+        <button class="tab" data-status="selesai">Selesai</button>
+        <button class="tab" data-status="ditolak">Ditolak</button>
+      </div>
+
+      <section class="card">
+        <div class="table-wrap">
+          <table class="table">
+            <thead id="bookings-head"></thead>
+            <tbody id="bookings-body"><tr class="loading-row"><td colspan="6">Memuat data...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages/bookings.js"></script>
+</body>
+</html>

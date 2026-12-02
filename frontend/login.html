@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Masuk · Pesan Ruangan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <div class="auth-card">
+      <span class="brand">Pesan Ruangan</span>
+      <h1>Masuk</h1>
+      <p class="subtitle">Silakan masuk untuk memesan ruangan.</p>
+
+      <div id="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="email"
+                 placeholder="nama@student.telkomuniversity.ac.id" required />
+        </div>
+        <div class="field">
+          <label for="password">Kata Sandi</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password"
+                 placeholder="••••••••" required />
+        </div>
+        <div class="auth-options">
+          <label class="checkbox"><input type="checkbox" name="remember" id="remember" /> Ingat saya</label>
+          <a href="#" id="forgot-link">Lupa kata sandi?</a>
+        </div>
+        <button class="btn btn-primary btn-block btn-upper" type="submit" id="submit-btn">Masuk</button>
+      </form>
+
+      <p class="auth-footer">Belum punya akun? <a href="register.html">Daftar</a></p>
+
+      <div class="demo-accounts">
+        Akun demo:
+        <button type="button" data-email="admin@telkomuniversity.ac.id" data-pass="admin12345">Admin</button> ·
+        <button type="button" data-email="pangeran@student.telkomuniversity.ac.id" data-pass="mahasiswa123">Mahasiswa</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/pages/login.js"></script>
+</body>
+</html>

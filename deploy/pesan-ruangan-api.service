@@ -1,0 +1,15 @@
+# /etc/systemd/system/pesan-ruangan-api.service
+[Unit]
+Description=Pesan Ruangan - Flask REST API (Gunicorn)
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/pesan-ruangan/backend
+EnvironmentFile=/opt/pesan-ruangan/backend/.env
+ExecStart=/opt/pesan-ruangan/backend/.venv/bin/gunicorn -w 2 -b 0.0.0.0:5001 app:app
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

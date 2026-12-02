@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beranda · Pesan Ruangan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="dashboard">
+  <main id="page">
+    <div class="container">
+      <header class="page-header">
+        <h1>Beranda</h1>
+        <a class="user-chip" href="profile.html" title="Profil">
+          <span class="avatar" id="user-avatar">?</span>
+          <span id="user-name">-</span>
+        </a>
+      </header>
+
+      <section class="stats">
+        <div class="card stat">
+          <div class="stat-label">Ruangan Tersedia</div>
+          <div class="stat-value" id="stat-rooms">–</div>
+          <div class="stat-hint" id="stat-rooms-hint">&nbsp;</div>
+        </div>
+        <div class="card stat">
+          <div class="stat-label">Pemesanan Aktif</div>
+          <div class="stat-value blue" id="stat-active">–</div>
+          <div class="stat-hint" id="stat-active-hint">&nbsp;</div>
+        </div>
+        <div class="card stat">
+          <div class="stat-label">Menunggu Persetujuan</div>
+          <div class="stat-value orange" id="stat-pending">–</div>
+          <div class="stat-hint" id="stat-pending-hint">&nbsp;</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 id="recent-title">Pemesanan Terbaru</h2>
+          <a href="bookings.html">Lihat semua</a>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Ruangan</th><th>Peminjam</th><th>Tanggal</th><th>Status</th></tr></thead>
+            <tbody id="recent-body"><tr class="loading-row"><td colspan="4">Memuat data...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages/dashboard.js"></script>
+</body>
+</html>

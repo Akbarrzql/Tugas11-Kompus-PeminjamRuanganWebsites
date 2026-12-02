@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Data runtime (dibuat otomatis dari seed saat back-end pertama kali jalan)
+backend/data/
+*.lock
+
+# Rahasia
+.env
+*.pem
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+.claude/
+
+# Arsip pengumpulan
+*.zip

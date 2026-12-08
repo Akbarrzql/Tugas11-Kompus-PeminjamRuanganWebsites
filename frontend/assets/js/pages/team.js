@@ -62,7 +62,7 @@ function link(url, label) {
 function card(m) {
   const avatar = m.photo
     ? `<img class="team-avatar" src="${esc(m.photo)}" alt="Foto ${esc(m.name)}" loading="lazy" />`
-    : `<div class="team-avatar" style="background:${esc(m.color)}" aria-hidden="true">${esc(initials(m.name))}</div>`;
+    : `<div class="team-avatar" aria-hidden="true">${esc(initials(m.name))}</div>`;
   const links = [
     link(m.github, "GitHub"),
     link(m.linkedin, "LinkedIn"),
@@ -70,16 +70,19 @@ function card(m) {
   ].join("");
   return `
     <article class="team-card" style="--accent:${esc(m.color)}">
-      ${avatar}
-      <h3>${esc(m.name)}</h3>
-      ${m.role ? `<p class="team-role">${esc(m.role)}</p>` : ""}
-      <dl class="team-meta">
-        <div><dt>NIM</dt><dd>${esc(m.nim)}</dd></div>
-        <div><dt>Prodi</dt><dd>${esc(PRODI)}</dd></div>
-        <div><dt>Kelas</dt><dd>${esc(KELAS)}</dd></div>
-      </dl>
-      ${m.bio ? `<p class="team-bio">${esc(m.bio)}</p>` : ""}
-      ${links ? `<div class="team-links">${links}</div>` : ""}
+      <div class="team-banner"></div>
+      <div class="team-card-body">
+        ${avatar}
+        <h3 class="team-name">${esc(m.name)}</h3>
+        ${m.role ? `<p class="team-role">${esc(m.role)}</p>` : ""}
+        <p class="team-nim"><span>NIM</span> ${esc(m.nim)}</p>
+        ${m.bio ? `<p class="team-bio">${esc(m.bio)}</p>` : ""}
+        <dl class="team-meta">
+          <div><dt>Program Studi</dt><dd>${esc(PRODI)}</dd></div>
+          <div><dt>Kelas</dt><dd>${esc(KELAS)}</dd></div>
+        </dl>
+        ${links ? `<div class="team-links">${links}</div>` : ""}
+      </div>
     </article>`;
 }
 

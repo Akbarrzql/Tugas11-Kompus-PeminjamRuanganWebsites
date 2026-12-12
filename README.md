@@ -63,6 +63,7 @@ cd backend
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+cp .env.example .env             # isi SECRET_KEY dan konfigurasi lain (lihat bagian Konfigurasi)
 python app.py                    # http://localhost:5001
 ```
 
@@ -89,6 +90,10 @@ saat dibuka dari localhost, dan `/api` (lewat reverse proxy Nginx) saat di-deplo
 | Mahasiswa | `raditya@student.telkomuniversity.ac.id` | `mahasiswa123` |
 | Mahasiswa | `akbar@student.telkomuniversity.ac.id` | `mahasiswa123` |
 
+**Front-end** tidak memakai library; `frontend/package.json` hanya menyediakan server statis untuk
+pengembangan (`npm install` lalu `npm run dev` di folder `frontend`, port 5500). Perintah
+`python3 -m http.server 5500` di atas tetap bisa dipakai.
+
 **Menjalankan tes back-end:**
 
 ```bash
@@ -96,6 +101,18 @@ cd backend
 pip install -r requirements-dev.txt
 pytest -q
 ```
+
+## Penerapan Twelve-Factor App
+
+| Faktor | Penerapan di repository ini |
+| --- | --- |
+| I. Codebase | Satu repository Git berisi `frontend/`, `backend/`, dan `deploy/`. Kode yang sama dipasang ke lokal, staging, dan production; yang berbeda hanya konfigurasinya. |
+| II. Dependencies | `backend/requirements.txt` mendeklarasikan semua library back-end dengan versi pasti (`pip install -r requirements.txt` di virtualenv). `requirements-dev.txt` menambah pytest. `frontend/package.json` untuk server statis pengembangan. |
+| III. Config | Semua konfigurasi dibaca dari environment variable di `backend/config.py`. Saat pengembangan nilainya diisi lewat `backend/.env` (disalin dari `.env.example`, tidak di-commit). Di server memakai `EnvironmentFile` systemd. Dengan `APP_ENV=production`, back-end menolak jalan bila `SECRET_KEY` tidak diisi. |
+
+Variabel yang tersedia: `APP_ENV`, `SECRET_KEY`, `DATA_FILE`, `CORS_ORIGINS`, `APP_TIMEZONE`, `PORT`,
+`TOKEN_TTL`, `TOKEN_TTL_REMEMBER`, `OPEN_TIME`, `CLOSE_TIME` (nilai bawaan dan penjelasan ada di
+`backend/.env.example`).
 
 ## Dokumentasi API
 

@@ -21,3 +21,4 @@ backend/data/
 
 # Arsip pengumpulan
 *.zip
+node_modules/

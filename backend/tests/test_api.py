@@ -173,3 +173,44 @@ def test_cors_preflight(client):
     res = client.options("/api/bookings", headers={"Origin": "http://localhost:5500"})
     assert res.headers["Access-Control-Allow-Origin"] == "*"
     assert "Authorization" in res.headers["Access-Control-Allow-Headers"]
+
+
+# ---- Twelve-Factor III (Config): konfigurasi dari environment variable ----
+
+@pytest.fixture()
+def pulihkan_config(monkeypatch):
+    """Muat ulang modul config setelah tes agar nilai asli kembali."""
+    import importlib
+
+    import config
+
+    yield
+    monkeypatch.undo()
+    importlib.reload(config)
+
+
+def test_config_dibaca_dari_environment(monkeypatch, pulihkan_config):
+    import importlib
+
+    import config
+
+    monkeypatch.setenv("TOKEN_TTL", "123")
+    monkeypatch.setenv("OPEN_TIME", "08:30")
+    importlib.reload(config)
+    assert config.Config.TOKEN_TTL == 123
+    assert config.Config.OPEN_TIME == "08:30"
+
+
+def test_production_menolak_secret_bawaan(monkeypatch, pulihkan_config):
+    import importlib
+
+    import config
+
+    monkeypatch.setenv("APP_ENV", "production")
+    monkeypatch.delenv("SECRET_KEY", raising=False)
+    importlib.reload(config)
+    with pytest.raises(RuntimeError):
+        config.validate(config.Config)
+    monkeypatch.setenv("SECRET_KEY", "rahasia-acak")
+    importlib.reload(config)
+    config.validate(config.Config)  # tidak error

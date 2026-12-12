@@ -1,0 +1,16 @@
+{
+  "name": "pesan-ruangan-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Front-end statis (HTML, CSS, JavaScript tanpa framework) aplikasi Pesan Ruangan.",
+  "scripts": {
+    "dev": "serve -l 5500 .",
+    "start": "serve -l 5500 ."
+  },
+  "devDependencies": {
+    "serve": "14.2.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -14,7 +14,7 @@ import os
 from flask import Flask, jsonify, request
 from werkzeug.exceptions import HTTPException
 
-from config import Config
+from config import Config, validate
 from routes import auth_routes, bookings, dashboard, rooms, users
 from seed import seed
 from storage import JsonStore
@@ -22,6 +22,7 @@ from utils import ApiError, now_iso
 
 
 def create_app(overrides=None):
+    validate(Config)
     app = Flask(__name__)
     app.config.from_object(Config)
     if overrides:

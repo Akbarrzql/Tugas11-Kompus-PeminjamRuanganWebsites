@@ -21,6 +21,7 @@ python3 -m venv "$APP_DIR/backend/.venv"
 "$APP_DIR/backend/.venv/bin/pip" install -q -r "$APP_DIR/backend/requirements.txt"
 if [ ! -f "$APP_DIR/backend/.env" ]; then
   cat > "$APP_DIR/backend/.env" <<ENV
+APP_ENV=production
 SECRET_KEY=$(openssl rand -hex 32)
 DATA_FILE=$APP_DIR/backend/data/data.json
 CORS_ORIGINS=*
